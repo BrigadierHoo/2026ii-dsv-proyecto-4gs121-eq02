@@ -110,8 +110,8 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
   prestamo.renovaciones += 1;
   prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
-  avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+    avisoRenovacion.textContent =
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${crearFecha(prestamo.devolver).textContent}.`;
 });
 
 
