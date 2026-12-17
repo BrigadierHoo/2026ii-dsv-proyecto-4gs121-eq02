@@ -5,6 +5,7 @@
 // TODO B1 Referencias (ya escritas)
 const cuerpoCatalogo = document.querySelector("#cuerpo-catalogo");
 const estadoCatalogo = document.querySelector("#estado-catalogo");
+const fechaCatalogo = document.querySelector("#fecha-catalogo");
 
 // B2 Función auxiliar YA RESUELTA: una celda <td> con su texto y, si se indica, su atributo headers.
 //   crearCeldaLibro("Jon Duckett")                → <td>Jon Duckett</td>
@@ -45,6 +46,15 @@ function crearFilaLibro(libro, numero) {
   return fila;
 }
 
+function renderizarFechaCatalogo(iso) {
+  if (!fechaCatalogo) return;
+  if (!iso || typeof crearFecha !== "function") {
+    fechaCatalogo.replaceChildren();
+    return;
+  }
+  fechaCatalogo.replaceChildren("Catálogo actualizado al ", crearFecha(iso));
+}
+
 // TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
 async function cargarCatalogo() {
   estadoCatalogo.classList.remove("con-error");
@@ -56,11 +66,13 @@ async function cargarCatalogo() {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
     const datos = await respuesta.json();
+    renderizarFechaCatalogo(datos.actualizado);
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = "";
   } catch (error) {
     console.error("Catálogo:", error);
+    renderizarFechaCatalogo(null);
     estadoCatalogo.classList.add("con-error");
     estadoCatalogo.textContent = "No se pudo cargar el catálogo. ";
 
