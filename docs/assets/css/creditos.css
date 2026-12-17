@@ -1,0 +1,29 @@
+/* creditos.css · Página de créditos (RC1) */
+
+/* Tarjetas del equipo: Grid sin @media */
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e3);
+}
+
+.equipo article {
+  padding: var(--e3);
+  border: 1px solid var(--borde-campo);
+  border-top: 4px solid var(--primario);
+  border-radius: var(--radio);
+  background-color: var(--superficie);
+}
+
+.equipo h3 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+
+/* Enlaces legibles en ambos modos y de al menos 24 px de alto */
+main a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: var(--primario);
+}
