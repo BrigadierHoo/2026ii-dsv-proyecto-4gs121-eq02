@@ -1,11 +1,14 @@
-
 # Proyecto semestral — Biblioteca Universitaria
 
-**Desarrollo de Software V**  
-Universidad Tecnológica de Panamá  
-Centro Regional de Veraguas  
-Profesor: José Peralta B.  
-Grupo: 4GS121 · Equipo 02
+**Desarrollo de Software V**
+
+Universidad Tecnológica de Panamá
+
+Centro Regional de Veraguas
+
+Profesor: José Peralta B.
+
+Grupo: 4GS121 ·  Equipo 02
 
 ## Descripción del proyecto
 
